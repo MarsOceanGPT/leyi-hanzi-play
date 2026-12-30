@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一口吞掉太阳！ · 乐意识字</title>
+<meta name="description" content="点一下「吞」，橘猫船长就会把太阳吞进肚子。快帮它把太阳送回天上！">
+<meta name="theme-color" content="#80defb">
+<link rel="icon" href="cat.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font:700 16px 'Avenir Next','PingFang SC',sans-serif;color:#132d51;background:#83defb}
+body,main,canvas{position:fixed;inset:0;overflow:hidden;touch-action:manipulation}canvas{width:100%;height:100%;pointer-events:none}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{padding:0;background:transparent;border:none}button:focus-visible,a:focus-visible{outline:4px dashed #d32310;outline-offset:3px}
+header{position:fixed;display:flex;align-items:center;gap:10px;left:4%;right:4%;top:max(env(safe-area-inset-top),clamp(10px,3vh,32px));z-index:2}
+header b{font-size:clamp(18px,2vw,26px);font-weight:900;display:flex;align-items:center;gap:7px;margin-right:auto;letter-spacing:-.04em}
+header img{width:1.55em;transform:rotate(-9deg)}header button{background:#fffdf1ef;display:flex;gap:6px;align-items:center;justify-content:center;border-radius:40px;border:2px solid #132d51;height:44px;min-width:44px;box-shadow:0 3px #132d51}
+header button:active{transform:translateY(2px);box-shadow:none}
+header svg{width:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+#listen{padding:0 17px}#listen svg{fill:#ffb927}body.dark header b{color:#fffdf1}
+#hits button{position:fixed;border-radius:25px}#hits button:hover{background:#ffffff16}
+#hits [data-id=sun]{border-radius:100%}#hits button:active{background:#4e211118}
+.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@media(max-width:540px),(max-height:490px){header{gap:6px}header button{height:39px;min-width:39px;font-size:14px}#listen{padding:0 10px}header b{font-size:17px;gap:4px}dialog{padding:14px}nav button{font-size:14px}}
+@media(max-width:370px){#listen svg{display:none}header b{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<canvas aria-hidden="true"></canvas>
+<header><b><img src="cat.svg" alt=""><span id="brand">乐意识字</span></b>
+<button id="listen" aria-label="听一遍"><svg viewBox="0 0 24 24"><path d="M5 4Q5 1 8 3L20 10Q23 12 20 14L8 21Q5 23 5 20Z"/></svg><span id="listenLabel">听一遍</span></button>
+<button id="lang">EN</button>
+<button id="sound" aria-label="关闭声音"><svg viewBox="0 0 24 24"><path d="M3 8H7L13 3V21L7 16H3Z" fill="#ffc73c"/><path id="wave" d="M16 8Q20 12 16 16M19 5Q25 12 19 19"/></svg></button>
+</header>
+<h1 class="sr" aria-live="polite" id="hint"></h1><div id="hits"></div>
+</main>
+<script src="play.js"></script><script src="web.js"></script></body></html>
